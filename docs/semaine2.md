@@ -1,3 +1,6 @@
-# Semaine 2 : analyse des erreurs du modèle
+Erreurs constatées : Le modèle fait 7 erreurs sur 58 avis, principalement sur les avis mitigés (ex: "c'est bien, sauf que...").
 
-Sur le jeu de démonstration, le modèle fait 7 erreurs sur 58 avis de test (2 négatifs classés positifs, 5 positifs classés négatifs), et toutes concernent des avis mitigés construits sur un retournement, par exemple « Service impeccable et livraison en avance sur le papier, sauf que ensuite produit cassé ». Le pipeline TF-IDF et régression logistique traite chaque avis comme un sac de mots sans ordre : il additionne les mots positifs et négatifs et ne voit pas que la seconde moitié, celle qui conclut, porte le vrai sentiment. Pour corriger ces erreurs, il faudrait une représentation qui tient compte de l'ordre et du contexte, comme des embeddings de phrases (sentence-transformers) ou un modèle de type transformer, et un jeu d'entraînement plus riche en avis mitigés.
+Pourquoi : Le modèle utilise une approche "sac de mots" qui ignore l'ordre des mots. Il ne comprend pas que la phrase change de sentiment à la fin.
+
+Correction : Il faudrait utiliser des modèles qui prennent en compte la séquence des mots (comme des n-grammes ou des réseaux de neurones) pour comprendre le contexte.
+
