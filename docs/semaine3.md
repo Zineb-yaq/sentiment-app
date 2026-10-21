@@ -7,14 +7,7 @@ Nous retenons le seuil par défaut de 0,60 : en dessous de 60 % de confiance, l'
 
 ### Pourquoi l'API refuse-t-elle de démarrer sans modèle plutôt que de répondre 503 ?
 
-(Vos phrases. Appuyez-vous sur T20 : l'échec arrive au démarrage, dans lifespan,
-avec le message « FileNotFoundError: models/sentiment.joblib absent : lancez
-git add docs/semaine3.md
-git commit -m "Semaine 3 : reponses aux deux questions sur l'API"
-git push
- » puis « Application startup failed ».)
+ à T20, uvicorn s'arrête dès le démarrage avec FileNotFoundError, puis Application startup failed. Avec un 503, l'API aurait l'air en bonne santé, et la panne n'apparaîtrait qu'à la première requête d'un client. Un refus de démarrer montre l'erreur tout de suite, et le message indique déjà la correction.
 
 ### Un texte vide est refusé deux fois, par Pydantic puis par predict() : est-ce redondant ?
-
-(Vos phrases. Appuyez-vous sur T18 : {"text": ""} reçoit 422 ; que se passerait-il
-si une autre partie du code appelait predict() sans passer par l'API ?)
+ non. À T18, Pydantic renvoie un 422 et protège l'API. Mais predict() est aussi appelée sans passer par l'API, par l'interface Streamlit ou par un script. Son propre refus protège donc tous ces appelants.
