@@ -1,1 +1,11 @@
 text,attendu,difficulte,erreur_connue
+"Une commande arrivée en avance, bien emballée, conforme",POSITIVE
+"Un vendeur très réactif qui a remplacé un article défectueux",POSITIVE
+"Un produit de bonne qualité qu'on rachèterait",POSITIVE
+"Un colis jamais arrivé, aucune réponse du service client",NEGATIVE
+"Une livraison rapide et un produit conforme à la description",POSITIVE
+"Un article arrivé cassé et un remboursement refusé",NEGATIVE
+"Un service client efficace qui a résolu mon problème rapidement",POSITIVE
+"Une qualité décevante malgré un prix élevé",NEGATIVE
+"Un produit inutilisable dès la première utilisation",NEGATIVE
+"Une commande reçue en parfait état, je recommande ce vendeur",POSITIVE
