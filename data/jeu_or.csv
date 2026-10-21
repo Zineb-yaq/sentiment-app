@@ -1,1 +1,11 @@
-text,attendu,difficulte,erreur_connue
+
+"Le produit est bien, mais je m'attendais à mieux.",NEGATIVE,avis mitigé,"sac de mots : « bien » l'emporte, le « mais » qui retourne l'avis est ignoré"
+"Livraison rapide, dommage que le produit ne soit pas à la hauteur.",NEGATIVE,avis mitigé,"sac de mots : « livraison rapide » est très positif, le reproche n'a pas de mot négatif fort"
+"Pour ce prix, je suppose que ça fait l'affaire.",POSITIVE,avis mitigé,
+"Super qualité… après seulement deux jours, il ne fonctionne plus !",NEGATIVE,ironie,
+"Le produit ressemble aux photos, mais ce n'est pas vraiment ce que j'imaginais.",NEGATIVE,avis mitigé,
+"Je ne peux pas dire que je suis déçu, mais je ne suis pas satisfait non plus.",NEGATIVE,négation,"négation non comprise : « déçu » est nié, « satisfait » compté positif malgré « pas »"
+"L'emballage était magnifique, si seulement le contenu était pareil.",NEGATIVE,ironie,"critique indirecte : « magnifique » compté positif, « si seulement » ne porte aucun poids"
+"C'est probablement le meilleur produit que j'ai acheté, enfin presque.",POSITIVE,avis mitigé,
+"Le service client a répondu rapidement, mais sans vraiment résoudre mon problème.",NEGATIVE,avis mitigé,
+Je ne sais pas si je dois recommander ce produit ou demander un remboursement.,NEGATIVE,avis mitigé,
