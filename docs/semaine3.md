@@ -9,7 +9,10 @@ Nous retenons le seuil par défaut de 0,60 : en dessous de 60 % de confiance, l'
 
 (Vos phrases. Appuyez-vous sur T20 : l'échec arrive au démarrage, dans lifespan,
 avec le message « FileNotFoundError: models/sentiment.joblib absent : lancez
-python src/train.py » puis « Application startup failed ».)
+git add docs/semaine3.md
+git commit -m "Semaine 3 : reponses aux deux questions sur l'API"
+git push
+ » puis « Application startup failed ».)
 
 ### Un texte vide est refusé deux fois, par Pydantic puis par predict() : est-ce redondant ?
 
