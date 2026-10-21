@@ -1,17 +1,4 @@
-<<<<<<< HEAD
 text,attendu,difficulte,erreur_connue
-"Une commande arrivée en avance, bien emballée, conforme",POSITIVE
-"Un vendeur très réactif qui a remplacé un article défectueux",POSITIVE
-"Un produit de bonne qualité qu'on rachèterait",POSITIVE
-"Un colis jamais arrivé, aucune réponse du service client",NEGATIVE
-"Une livraison rapide et un produit conforme à la description",POSITIVE
-"Un article arrivé cassé et un remboursement refusé",NEGATIVE
-"Un service client efficace qui a résolu mon problème rapidement",POSITIVE
-"Une qualité décevante malgré un prix élevé",NEGATIVE
-"Un produit inutilisable dès la première utilisation",NEGATIVE
-"Une commande reçue en parfait état, je recommande ce vendeur",POSITIVE
-=======
-
 "Le produit est bien, mais je m'attendais à mieux.",NEGATIVE,avis mitigé,"sac de mots : « bien » l'emporte, le « mais » qui retourne l'avis est ignoré"
 "Livraison rapide, dommage que le produit ne soit pas à la hauteur.",NEGATIVE,avis mitigé,"sac de mots : « livraison rapide » est très positif, le reproche n'a pas de mot négatif fort"
 "Pour ce prix, je suppose que ça fait l'affaire.",POSITIVE,avis mitigé,
@@ -21,5 +8,14 @@ text,attendu,difficulte,erreur_connue
 "L'emballage était magnifique, si seulement le contenu était pareil.",NEGATIVE,ironie,"critique indirecte : « magnifique » compté positif, « si seulement » ne porte aucun poids"
 "C'est probablement le meilleur produit que j'ai acheté, enfin presque.",POSITIVE,avis mitigé,
 "Le service client a répondu rapidement, mais sans vraiment résoudre mon problème.",NEGATIVE,avis mitigé,
-Je ne sais pas si je dois recommander ce produit ou demander un remboursement.,NEGATIVE,avis mitigé,
->>>>>>> ed8b67e9e9893632a3ba4f1413c76bebc13cb188
+"Je ne sais pas si je dois recommander ce produit ou demander un remboursement.",NEGATIVE,avis mitigé,
+"Une commande arrivée en avance, bien emballée, conforme",POSITIVE,,
+"Un vendeur très réactif qui a remplacé un article défectueux",POSITIVE,,
+"Un produit de bonne qualité qu'on rachèterait",POSITIVE,,
+"Un colis jamais arrivé, aucune réponse du service client",NEGATIVE,,
+"Une livraison rapide et un produit conforme à la description",POSITIVE,,
+"Un article arrivé cassé et un remboursement refusé",NEGATIVE,,
+"Un service client efficace qui a résolu mon problème rapidement",POSITIVE,,"sac de mots : « problème » pèse plus que « efficace » et « résolu »"
+"Une qualité décevante malgré un prix élevé",NEGATIVE,,"« qualité » est très positif dans les données, « décevante » ne suffit pas à l'emporter"
+"Un produit inutilisable dès la première utilisation",NEGATIVE,,
+"Une commande reçue en parfait état, je recommande ce vendeur",POSITIVE,,
