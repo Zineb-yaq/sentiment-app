@@ -14,9 +14,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Place disque (PyTorch remplit le disque de la machine GitHub)
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL && df -h /
       - name: Environnement virtuel et dépendances
-        run: python -m venv .venv && . .venv/bin/activate && pip install --upgrade pip && pip install -r requirements.txt
+        run: python -m venv .venv && . .venv/bin/activate && pip install --upgrade pip && pip install --no-cache-dir -r requirements.txt
       - name: Modèle de démonstration, pour les tests de l'API (TP3)
         run: . .venv/bin/activate && python src/make_demo.py && python src/train.py
+      - name: Outils de qualité (TP4)
+        run: . .venv/bin/activate && pip install --no-cache-dir -r requirements-dev.txt
       - name: Tests
         run: . .venv/bin/activate && pytest -q
