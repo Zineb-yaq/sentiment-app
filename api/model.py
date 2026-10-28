@@ -5,15 +5,30 @@ predict() de src/predict.py, qui charge models/sentiment.joblib une seule fois.
 """
 import sys
 from pathlib import Path
+from typing import TypedDict
+
+from api.schemas import Etiquette
 
 RACINE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RACINE / "src"))
-from predict import MODELE, charger_modele, predict as _predict  # noqa: E402  (fonctions du TP2)
+from predict import charger_modele  # noqa: E402  (fonctions du TP2, après l'ajout de src/)
+from predict import predict as _predict  # noqa: E402
 
 # Sous ce seuil de confiance, l'API s'abstient : un humain tranche (courbe : python src/courbe_seuil.py).
 # À 0,60 sur le jeu de test du TP2 : 5 erreurs sur 7 évitées, 16 avis sur 58 vers un humain.
 SEUIL_ABSTENTION = 0.60
-INDETERMINE = "INDETERMINE"
+INDETERMINE: Etiquette = "INDETERMINE"
+
+# Étiquettes du modèle -> étiquettes du contrat. Une classe absente d'ici empêche le démarrage.
+CORRESPONDANCE: dict[str, Etiquette] = {"positive": "POSITIVE", "negative": "NEGATIVE"}
+
+
+class Prediction(TypedDict):
+    """Ce que /predict renvoie : le même contrat que PredictResponse."""
+
+    label: Etiquette
+    score: float
+    text: str
 
 
 class SentimentClassifier:
@@ -22,12 +37,15 @@ class SentimentClassifier:
     model_name = "tfidf-logreg (TP2, models/sentiment.joblib)"
 
     def __init__(self) -> None:
-        charger_modele()  # échoue immédiatement si le joblib manque : on ne démarre pas sans modèle
+        # échoue immédiatement si le joblib manque : on ne démarre pas sans modèle
+        inconnues = set(charger_modele().classes_) - set(CORRESPONDANCE)
+        if inconnues:
+            raise ValueError(f"étiquettes du modèle hors du contrat : {sorted(inconnues)}")
 
-    def predict(self, text: str) -> dict:
+    def predict(self, text: str) -> Prediction:
         """Renvoie {'label': 'POSITIVE'|'NEGATIVE'|'INDETERMINE', 'score': float, 'text': aperçu}."""
         r = _predict(text)  # lève ValueError si le texte est vide
-        label = r["label"].upper() if r["score"] >= SEUIL_ABSTENTION else INDETERMINE
+        label = CORRESPONDANCE[r["label"]] if r["score"] >= SEUIL_ABSTENTION else INDETERMINE
         return {"label": label, "score": r["score"], "text": text[:100]}
 
 

@@ -22,5 +22,9 @@ jobs:
         run: . .venv/bin/activate && python src/make_demo.py && python src/train.py
       - name: Outils de qualité (TP4)
         run: . .venv/bin/activate && pip install --no-cache-dir -r requirements-dev.txt
-      - name: Tests
-        run: . .venv/bin/activate && pytest -q
+      - name: ruff
+        run: . .venv/bin/activate && ruff check .
+      - name: mypy
+        run: . .venv/bin/activate && mypy api
+      - name: Tests et couverture
+        run: . .venv/bin/activate && pytest -q --cov=api --cov-report=term-missing --cov-fail-under=95
