@@ -30,3 +30,5 @@ ou de plus de 2000 caractères. » (réponse 422 de l'API).
 Le fichier d'exemple donne 3 avis positifs, 2 négatifs et 1 indéterminé
 (`{'INDETERMINE': 1, 'NEGATIVE': 2, 'POSITIVE': 3}`) : 1 avis sur 6 part vers un humain,
 « xqzvb wlkptr grombu ». Le tableau peut être téléchargé en `resultats.csv`.
+Essais refaits sur le poste de Hiba : mêmes messages et même résumé 
+
