@@ -867,14 +867,20 @@ python -m pytest -q
 **Obtenu** :
 
 ```text
-À compléter
+92 passed, 6 xfailed, 1 warning
+tests/test_client.py + tests/test_interface.py : 12 passed
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** (que vérifient les tests du client, et ceux de la page ?) :
 
-> À compléter.
+> Les 7 tests du client (`tests/test_client.py`) font tourner l'API en mémoire : santé « API prête »,
+> avis positif, texte inconnu traduit en INDETERMINE, espaces refusés (422), modèle non chargé (503),
+> API injoignable, et le lot d'avis avec son résumé. Les 5 tests de la page (`tests/test_interface.py`)
+> pilotent la page Streamlit avec AppTest : annonce « API prête », verdict positif, « Je ne sais pas »
+> pour un texte inconnu, avertissement pour trois espaces, message « API injoignable ».
+> Aucun failed ; les 6 xfailed sont les erreurs connues du jeu d'or (négation, critique indirecte, sac de mots).
 
 ![T28 : tests du TP5](captures/tp5-t28-pytest.png)
 
@@ -895,14 +901,17 @@ streamlit run ui/app.py
 **Obtenu** :
 
 ```text
-À compléter
+Page ouverte sur http://localhost:8501, titre « Analyse de sentiment des avis »
+API prête : tfidf-logreg (TP2, models/sentiment.joblib)
+Deux onglets : « Un avis » et « Un fichier d'avis »
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** :
 
-> À compléter.
+> La page interroge GET /health au chargement et affiche le nom du modèle renvoyé par l'API :
+> elle sait qu'un modèle est chargé sans jamais ouvrir le fichier .joblib elle-même.
 
 ![T29 : la page ouverte](captures/tp5-t29-page.png)
 
@@ -915,14 +924,18 @@ Analysez « Livraison rapide, produit conforme, très satisfait », puis « Prod
 **Obtenu** :
 
 ```text
-À compléter
+« Livraison rapide, produit conforme, très satisfait » -> Avis positif, 78 %   (API : POSITIVE, 0.777)
+« Produit cassé et service injoignable, à fuir »      -> Avis négatif, 75 %   (API : NEGATIVE, 0.7465)
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** (d'où viennent ces pourcentages ?) :
 
-> À compléter.
+> Ce sont les scores renvoyés par POST /predict (probabilité de la classe retenue par la régression
+> logistique), arrondis par la page : 0,777 devient 78 %, 0,7465 devient 75 %. La page ne calcule rien.
+> Essais en plus : « Je n'ai pas aime le produit » donne Avis positif à 60 % : la négation n'est pas
+> comprise (sac de mots, déjà vu au TP2) ; « J'ai trop aime le produit » donne « Je ne sais pas » à 56 %.
 
 ![T30 : avis positif](captures/tp5-t30-positif.png)
 
@@ -937,14 +950,18 @@ Analysez « xqzvb wlkptr grombu ».
 **Obtenu** :
 
 ```text
-À compléter
+« xqzvb wlkptr grombu » -> Je ne sais pas : à faire vérifier par un humain, 52 %   (API : INDETERMINE, 0.5162)
+Encadré : « La confiance est sous le seuil d'abstention : un humain doit trancher. »
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** (pourquoi cet affichage vaut-il mieux qu'un verdict forcé ?) :
 
-> À compléter.
+> Aucun mot n'est connu du modèle : il ne reste que l'ordonnée à l'origine (0,5162), un pile ou face.
+> Avant le TP4, ce texte recevait NEGATIVE ; maintenant la page avoue l'hésitation et envoie le cas
+> à un humain, au lieu de laisser un agent agir sur une fausse certitude. « il est mauvais » donne aussi
+> 52 % : « mauvais » n'est pas dans le vocabulaire du jeu d'entraînement.
 
 ![T31 : je ne sais pas](captures/tp5-t31-abstention.png)
 
@@ -957,14 +974,20 @@ Analysez trois espaces. Arrêtez ensuite l'API (`Ctrl+C` dans son terminal), rec
 **Obtenu** :
 
 ```text
-À compléter
+Trois espaces -> « Texte refusé : vide, fait d'espaces, ou de plus de 2000 caractères. »
+API arrêtée (Ctrl+C, « Application shutdown complete »), page rechargée ->
+« API injoignable : lancez d'abord uvicorn api.main:app »
+API relancée -> « API prête » revient
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** (quelle réponse de l'API se cache derrière chaque message ?) :
 
-> À compléter.
+> « Texte refusé » traduit une réponse 422 (validation : « texte vide ou fait uniquement de blancs »).
+> « API injoignable » ne correspond à aucune réponse : la connexion au port 8000 échoue, et le client
+> transforme l'exception en message clair, sans trace d'erreur Python. Le 503 (modèle non chargé) est
+> couvert par test_modele_non_charge.
 
 ![T32 : texte refusé](captures/tp5-t32-refus.png)
 
@@ -979,14 +1002,23 @@ Onglet « Un fichier d'avis », fichier `data/avis_exemple.csv`, puis « Téléc
 **Obtenu** :
 
 ```text
-À compléter
+Tableau de 6 avis (text, verdict, confiance) :
+  Livraison rapide, produit conforme, très satisfait   Avis positif   0.777
+  Produit cassé et service injoignable, à fuir         Avis négatif   0.7465
+  Emballage soigné, notice claire                      Avis positif   0.7142
+  Commande jamais reçue, remboursement en attente      Avis négatif   0.8002
+  xqzvb wlkptr grombu                                  Je ne sais pas 0.5162
+  Pas déçu du tout, je recommande                      Avis positif   0.618
+Résumé : {'INDETERMINE': 1, 'NEGATIVE': 2, 'POSITIVE': 3}
+« Télécharger les résultats » -> resultats.csv
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** (combien d'avis partent vers un humain, et lesquels ?) :
 
-> À compléter.
+> Un avis sur six part vers un humain : « xqzvb wlkptr grombu », seul avis sans aucun mot connu.
+> « Pas déçu du tout, je recommande » est bien classé positif (0,618), grâce à « recommande ».
 
 ![T33 : le lot d'avis](captures/tp5-t33-lot.png)
 
@@ -1003,14 +1035,22 @@ git push
 **Obtenu** :
 
 ```text
-À compléter
+docs/semaine5.md : trois réponses, poussé (903d1ba), complété par le membre B (c5d86a5)
+Actions, run « Semaine 5 : essais T32 et T33, captures du membre B » : success (7 min 20 s)
+  Environnement virtuel et dépendances : streamlit 1.39.1 installé
+  ruff : All checks passed!
+  mypy : Success: no issues found in 4 source files
+  Tests et couverture : 92 passed, 6 xfailed ; couverture 97.73 % (seuil 95 %)
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** :
 
-> À compléter.
+> Les trois push du TP5 ont donné une CI verte. La machine GitHub repart de zéro (Python 3.11, Linux) :
+> elle installe Streamlit depuis requirements.txt et rejoue les douze tests du TP5, dont ceux de la page
+> avec AppTest, sans navigateur ni serveur à lancer. Mêmes chiffres qu'en local (92 passed, 6 xfailed) :
+> l'interface ne dépend pas de notre poste.
 
 ![T34 : la CI du TP5](captures/tp5-t34-actions.png)
 
