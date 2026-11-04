@@ -33,3 +33,10 @@ qu'un modèle sauvegardé avec joblib ne se relit de façon sûre qu'avec la ver
 une autre version peut échouer au chargement (`AttributeError ... 'multi_class'`). La CI entraîne donc
 avec la même version que celle que déclare le paquet. Streamlit n'est pas installé par défaut : il est
 en dépendance optionnelle (`[ui]`), car le serveur seul n'en a pas besoin.
+
+## Essais refaits sur le poste de Hiba (T38 à T40)
+
+pip install -e . puis sentiment --version : 0.6.0. sentiment predict : POSITIVE 0,777 et INDETERMINE 0,5162.
+Roue construite (api, sentiment_app, ui ; ni tests, ni data, ni models, ni src), installée dans un environnement neuf : scikit-learn 1.5.2 installé.
+Sans SENTIMENT_MODELE : message « models/sentiment.joblib absent : lancez python src/train.py » (code de sortie 1).
+Avec la variable : POSITIVE 0,777.
