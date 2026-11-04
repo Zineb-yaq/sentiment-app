@@ -1246,9 +1246,11 @@ roue-tp6\Scripts\sentiment predict "Livraison rapide, produit conforme, très sa
 **Obtenu** :
 
 ```text
-Environnement neuf %TEMP%oue-tp6 (Python 3.11.9) : sentiment-app 0.6.0, fastapi 0.115.14,
+Environnement neuf %TEMP%
+oue-tp6 (Python 3.11.9) : sentiment-app 0.6.0, fastapi 0.115.14,
 uvicorn 0.30.6, pydantic 2.14.2, scikit-learn 1.5.2, joblib 1.6.0 installés
-Sans SENTIMENT_MODELE : modèle introuvable : ...oue-tp6\Lib\site-packages\models\sentiment.joblib.
+Sans SENTIMENT_MODELE : modèle introuvable : ...
+oue-tp6\Lib\site-packages\models\sentiment.joblib.
   Lancez python src/train.py, ou indiquez son chemin dans la variable SENTIMENT_MODELE  (code 1)
 Avec SENTIMENT_MODELE : {"label": "POSITIVE", "score": 0.777, ...}  (code 0)
 ```
@@ -1278,14 +1280,24 @@ git push origin v0.6.0
 **Obtenu** :
 
 ```text
-À compléter
+Commit 1b00cd5 « Semaine 6 : paquet installable, version 0.6.0 » poussé ; étiquette v0.6.0 poussée
+git ls-remote : main et v0.6.0 pointent sur 1b00cd5
+Actions, run main : success (4 min 17 s) ; run v0.6.0 : success (3 min 52 s)
+  ruff : All checks passed! ; mypy : no issues
+  Tests et couverture : 98 passed, 6 xfailed ; couverture 97.62 % (seuil 95 %)
+  Roue installée hors du dépôt (TP6) : Successfully built sentiment_app-0.6.0-py3-none-any.whl
+    -> {"label": "POSITIVE", "score": 0.777, "text": "Livraison rapide, produit conforme, très satisfait"}
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** :
 
-> À compléter.
+> L'étiquette pousse un second run de la CI, sur v0.6.0 : les deux sont verts. La CI refait ce que nous
+> avons fait à la main en T39 et T40 : elle construit la roue, l'installe dans un environnement neuf hors
+> du dépôt, et la prédiction POSITIVE 0,777 termine son journal. Deux incidents au push : une étiquette
+> v0.6.0 locale existait déjà sur le commit précédent (déplacée avec git tag -f, elle n'avait pas été
+> poussée) ; GitHub a répondu deux fois « Internal Server Error », un nouvel essai a suffi.
 
 ![T41](captures/tp6-t41-actions.png)
 
