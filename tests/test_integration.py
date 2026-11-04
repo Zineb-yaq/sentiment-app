@@ -31,11 +31,11 @@ def test_modele_absent_refuse_de_demarrer(monkeypatch, tmp_path):
     from api.main import app
     from api.model import charger_modele
 
-    predict = sys.modules[charger_modele.__module__]  # src/predict.py, importé par api/model.py
+    predict = sys.modules[charger_modele.__module__]  # sentiment_app/predict.py, importé par api/model.py
     monkeypatch.setattr(predict, "MODELE", tmp_path / "absent.joblib")
     predict.charger_modele.cache_clear()  # sinon le modèle déjà en cache masque l'absence
     try:
-        with pytest.raises(FileNotFoundError, match="sentiment.joblib absent"):
+        with pytest.raises(FileNotFoundError, match=r"modèle introuvable : .*absent\.joblib"):
             with TestClient(app):
                 pass
     finally:

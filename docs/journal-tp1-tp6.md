@@ -1092,14 +1092,20 @@ python -m pytest -q
 **Obtenu** :
 
 ```text
-À compléter
+Kit appliqué (simulation puis réel) : sentiment_app/, tests/test_packaging.py, CHANGELOG.md,
+docs/semaine6.md ; pyproject.toml, requirements-dev.txt (build), pytest.ini et ci.yml complétés
+FAILED tests/test_packaging.py::test_l_api_ne_bricole_plus_le_chemin_de_python
+FAILED tests/test_packaging.py::test_le_modele_se_place_ou_l_on_veut - ImportError
+2 failed, 96 passed, 6 xfailed
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** (que réclame chacun des deux échecs ?) :
 
-> À compléter.
+> test_le_modele_se_place_ou_l_on_veut réclame sentiment_app.predict avec une fonction chemin_modele()
+> qui lit SENTIMENT_MODELE (étape B). test_l_api_ne_bricole_plus_le_chemin_de_python réclame un
+> api/model.py sans sys.path.insert : l'API doit importer le paquet (étape C).
 
 ![T35](captures/tp6-t35-pytest.png)
 
@@ -1117,14 +1123,20 @@ python src/predict.py "Livraison rapide, produit conforme, très satisfait"
 **Obtenu** :
 
 ```text
-À compléter
+git mv src/predict.py sentiment_app/predict.py ; src/predict.py recréé depuis le kit
+pytest : 1 failed (test_l_api_ne_bricole_plus_le_chemin_de_python), 97 passed, 6 xfailed
+python src/predict.py "Livraison rapide, produit conforme, très satisfait" -> positive (confiance 78%)
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** (à quoi sert le fichier de compatibilité ?) :
 
-> À compléter.
+> src/predict.py garde valides « python src/predict.py » et « import predict » (tests du TP2 et du TP4) :
+> à l'import, il se remplace par sentiment_app.predict, si bien qu'un test qui modifie predict.MODELE
+> modifie le module que l'API utilise. Dans sentiment_app/predict.py, chemin_modele() lit
+> SENTIMENT_MODELE, sinon models/sentiment.joblib ; le message d'erreur donne le chemin et les deux remèdes.
+> Le test test_modele_absent_refuse_de_demarrer (TP4) cherchait l'ancien message : adapté.
 
 ![T36](captures/tp6-t36-deplacement.png)
 
@@ -1142,14 +1154,19 @@ mypy api
 **Obtenu** :
 
 ```text
-À compléter
+pytest : 98 passed, 6 xfailed (6 tests de plus qu'au TP5)
+Recherche de sys.path dans api\*.py : rien
+ruff check . : All checks passed!
+mypy api : Success: no issues found in 4 source files
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** (qu'est-ce qui a changé dans api/model.py ?) :
 
-> À compléter.
+> Supprimés : RACINE, sys.path.insert(src/), les deux « from predict import ... # noqa: E402 », et les
+> imports sys et Path. À la place : from sentiment_app.predict import charger_modele, predict as _predict.
+> L'import ne dépend plus du dossier de lancement : il marche dans le dépôt, dans la roue et en CI.
 
 ![T37](captures/tp6-t37-api.png)
 
@@ -1168,14 +1185,22 @@ sentiment serve
 **Obtenu** :
 
 ```text
-À compléter
+sentiment --version -> sentiment-app 0.6.0
+sentiment predict "Livraison rapide, produit conforme, très satisfait"
+  -> {"label": "POSITIVE", "score": 0.777, ...}
+sentiment predict "xqzvb wlkptr grombu"
+  -> {"label": "INDETERMINE", "score": 0.5162, ...}
+sentiment serve -> Uvicorn running on http://127.0.0.1:8000
+  GET /health -> 200 {'status': 'OK', 'model': 'tfidf-logreg (TP2, models/sentiment.joblib)'}
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** (pourquoi « predict » applique-t-il aussi le seuil d'abstention ?) :
 
-> À compléter.
+> sentiment_app/cli.py passe par api/model.py (load_model), le même raccord que l'API : le seuil de 0,60
+> et la correspondance des étiquettes s'appliquent aussi en ligne de commande. Une seule logique, deux
+> portes d'entrée : la commande et l'API ne peuvent pas donner deux verdicts différents.
 
 ![T38](captures/tp6-t38-commande.png)
 
@@ -1191,14 +1216,17 @@ python -m build --wheel
 **Obtenu** :
 
 ```text
-À compléter
+Successfully built sentiment_app-0.6.0-py3-none-any.whl
+Contenu : ['api', 'sentiment_app', 'sentiment_app-0.6.0.dist-info', 'ui']
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** (pourquoi ni tests, ni données, ni modèle ?) :
 
-> À compléter.
+> pyproject.toml ne déclare que trois paquets (sentiment_app, api, ui). Les tests servent à celui qui
+> développe, pas à celui qui installe ; les données et le modèle ont leur propre cycle de vie : on
+> réentraîne sans republier le code. Le modèle est fourni à part, par SENTIMENT_MODELE.
 
 ![T39](captures/tp6-t39-roue.png)
 
@@ -1218,14 +1246,20 @@ roue-tp6\Scripts\sentiment predict "Livraison rapide, produit conforme, très sa
 **Obtenu** :
 
 ```text
-À compléter
+Environnement neuf %TEMP%oue-tp6 (Python 3.11.9) : sentiment-app 0.6.0, fastapi 0.115.14,
+uvicorn 0.30.6, pydantic 2.14.2, scikit-learn 1.5.2, joblib 1.6.0 installés
+Sans SENTIMENT_MODELE : modèle introuvable : ...oue-tp6\Lib\site-packages\models\sentiment.joblib.
+  Lancez python src/train.py, ou indiquez son chemin dans la variable SENTIMENT_MODELE  (code 1)
+Avec SENTIMENT_MODELE : {"label": "POSITIVE", "score": 0.777, ...}  (code 0)
 ```
 
-- [ ] Conforme
+- [x] Conforme
 
 **Commentaire** (qu'a-t-il fallu fournir à la roue, et qu'a-t-elle installé seule ?) :
 
-> À compléter.
+> Il a seulement fallu fournir le modèle, par SENTIMENT_MODELE. pip a installé seul les dépendances
+> déclarées dans les métadonnées, dont scikit-learn épinglé en 1.5 : un modèle ne se relit qu'avec
+> la version qui l'a produit. Streamlit n'est pas installé : il est en option ([ui]).
 
 ![T40](captures/tp6-t40-ailleurs.png)
 
@@ -1284,7 +1318,7 @@ Une ligne par blocage : le message exact, ce qui le provoquait, ce qui l'a régl
 
 | TP | Commande | Message | Cause | Solution |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| TP6 | `python -m pytest -q` (T36) | `test_modele_absent_refuse_de_demarrer` : regex « sentiment.joblib absent » introuvable | Le message de `charger_modele()` a changé (chemin et deux remèdes) | Test adapté : `match=r"modèle introuvable : .*absent\.joblib"` |
 | | | | | |
 | | | | | |
 
