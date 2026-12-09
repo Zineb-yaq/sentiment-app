@@ -40,3 +40,9 @@ htmlcov/
 
 # TP5
 !data/avis_exemple.csv
+
+# TP MLflow et DVC : DVC écrit ses propres .gitignore, Git suit les fichiers .dvc
+!data/.gitignore
+!data/*.dvc
+!models/.gitignore
+mlartifacts/
