@@ -37,6 +37,8 @@ Le remote DVC est un dossier local : `C:/Users/HP/dvc-remote`. La base MLflow es
 Lancés avec `dvc repro` (n = 2) puis `dvc exp run --set-param train.ngram_max=1` et `=3`. Après les essais, j'ai gardé
 n = 3 comme référence dans `params.yaml` : c'est le meilleur essai et le modèle promu.
 
+![Comparaison des trois runs dans MLflow](docs/captures/tp5-mlflow-comparaison.png)
+
 Autres observations :
 
 - `min_df` de 2 à 3 : seule l'étape `train` repart, `prepare` est sautée. Avec n = 2, le F1 ne bouge pas (0,7947).
@@ -46,6 +48,8 @@ Autres observations :
 - promotion : `Promu : version 1 (F1 0.8718, run bedffb0e...)`, code de retour 0. Avec `min_f1: 0.90` :
   `Refusé : F1 0.8718 < seuil 0.9`, code de retour 1. Relancer `promote.py` sur le même run crée une nouvelle version
   (la version 2) : le script ne vérifie pas que le run est déjà enregistré.
+
+![Le registre : alias champion sur la version 2](docs/captures/tp5-mlflow-registre.png)
 
 ## Réponses aux questions
 
