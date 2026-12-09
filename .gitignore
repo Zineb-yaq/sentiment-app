@@ -9,13 +9,7 @@ build/
 # Secrets
 .env
 
-# Artefacts lourds (DVC et MLflow à partir de la semaine 7)
-models/*
-!models/.gitkeep
-!models/metrics.json
-data/*
-!data/.gitkeep
-!data/sample_reviews.csv
+# Artefacts lourds : DVC les déclare lui-même dans data/.gitignore et models/.gitignore
 mlruns/
 mlflow.db
 
@@ -36,13 +30,7 @@ htmlcov/
 .hypothesis/
 .mypy_cache/
 .ruff_cache/
-!data/jeu_or.csv
 
-# TP5
-!data/avis_exemple.csv
 
-# TP MLflow et DVC : DVC écrit ses propres .gitignore, Git suit les fichiers .dvc
-!data/.gitignore
-!data/*.dvc
-!models/.gitignore
+# MLflow : artefacts des runs
 mlartifacts/
