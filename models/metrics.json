@@ -3,9 +3,9 @@
   "date": "2026-12-09",
   "n_train": 153,
   "n_test": 39,
-  "ngram_max": 2,
-  "f1_macro": 0.7947,
-  "accuracy": 0.7949,
-  "recall_negative": 0.7895,
+  "ngram_max": 3,
+  "f1_macro": 0.8718,
+  "accuracy": 0.8718,
+  "recall_negative": 0.8947,
   "seuil_f1": 0.85
 }

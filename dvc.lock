@@ -36,14 +36,14 @@ stages:
     params:
       params.yaml:
         train.min_df: 2
-        train.ngram_max: 2
+        train.ngram_max: 3
         train.seed: 42
     outs:
     - path: models/metrics.json
       hash: md5
-      md5: 600c6942ca4d7f52c30eeed38370f64b
+      md5: 9b33b4ebf45af5743bccca3365a0040a
       size: 203
     - path: models/sentiment.joblib
       hash: md5
-      md5: d04cb5c282d479c9122d0a33f13a0b12
-      size: 10353
+      md5: 513932503b8fc5667524a9b8f5f30302
+      size: 18289
