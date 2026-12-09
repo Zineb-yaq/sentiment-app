@@ -52,10 +52,31 @@ def predict(texte: str) -> PredictionModele:
     return {"label": etiquette, "score": round(score, 4)}
 
 
+URI_REGISTRE = "models:/sentiment@champion"
+
+
+def charger_registre():
+    """Le modèle servi par le registre MLflow (TP5). mlflow n'est importé qu'ici :
+    le paquet installé n'en dépend pas."""
+    import mlflow.pyfunc
+
+    if not os.environ.get("MLFLOW_TRACKING_URI"):
+        mlflow.set_tracking_uri(f"sqlite:///{(RACINE / 'mlflow.db').as_posix()}")
+    return mlflow.pyfunc.load_model(URI_REGISTRE)
+
+
 def main() -> int:
     if len(sys.argv) < 2:
         print(__doc__)
         return 2
+    if sys.argv[1] == "--registre":
+        avis = sys.argv[2:]
+        if not avis:
+            print("indiquez au moins un avis après --registre")
+            return 2
+        for etiquette, texte in zip(charger_registre().predict(avis), avis, strict=True):
+            print(f"{etiquette:<9}{texte}")
+        return 0
     resultat = predict(" ".join(sys.argv[1:]))
     print(f"{resultat['label']} (confiance {resultat['score']:.0%})")
     return 0
