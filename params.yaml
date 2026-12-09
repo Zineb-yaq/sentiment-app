@@ -1,0 +1,14 @@
+# Réglages du pipeline (TP5 MLflow et DVC). DVC relance une étape quand un de ses paramètres change.
+prepare:
+  seed: 42
+  test_size: 0.2
+
+train:
+  seed: 42
+  ngram_max: 2
+  min_df: 2
+
+promote:
+  model_name: sentiment
+  alias: champion
+  min_f1: 0.85
