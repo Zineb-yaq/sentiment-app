@@ -3,11 +3,14 @@
 L'API n'entraîne rien et ne connaît pas scikit-learn : elle appelle la fonction
 predict() du paquet sentiment_app, qui charge le modèle une seule fois.
 """
+import logging
 from typing import TypedDict
 
 from api.schemas import Etiquette
-from sentiment_app.predict import charger_modele
+from sentiment_app.predict import MODELE, charger_modele
 from sentiment_app.predict import predict as _predict
+
+logger = logging.getLogger("uvicorn.error")
 
 # Sous ce seuil de confiance, l'API s'abstient : un humain tranche (courbe : python src/courbe_seuil.py).
 # À 0,60 sur le jeu de test du TP2 : 5 erreurs sur 7 évitées, 16 avis sur 58 vers un humain.
@@ -46,4 +49,6 @@ class SentimentClassifier:
 
 def load_model() -> SentimentClassifier:
     """Construit le classifier (le cache de chargement est dans sentiment_app/predict.py)."""
-    return SentimentClassifier()
+    classifieur = SentimentClassifier()
+    logger.info("Modèle chargé depuis %s", MODELE)  # MODEL_PATH dans le conteneur
+    return classifieur

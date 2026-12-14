@@ -17,8 +17,13 @@ RACINE = Path(__file__).resolve().parents[1]
 
 
 def chemin_modele() -> Path:
-    """Le modèle n'est pas dans le paquet : SENTIMENT_MODELE indique où il est, sinon models/ du dépôt."""
-    return Path(os.environ.get("SENTIMENT_MODELE") or RACINE / "models" / "sentiment.joblib")
+    """Le modèle n'est pas dans le paquet : SENTIMENT_MODELE (le paquet, TP6) ou MODEL_PATH
+    (le conteneur Docker) indique où il est, sinon models/ du dépôt."""
+    return Path(
+        os.environ.get("SENTIMENT_MODELE")
+        or os.environ.get("MODEL_PATH")
+        or RACINE / "models" / "sentiment.joblib"
+    )
 
 
 MODELE = chemin_modele()
