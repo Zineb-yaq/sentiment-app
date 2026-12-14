@@ -1,0 +1,4 @@
+# Dépendances de l'image Docker de l'interface (mêmes versions que requirements.txt).
+streamlit==1.39.*
+pandas==2.2.*
+httpx==0.27.*
