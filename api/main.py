@@ -43,6 +43,15 @@ app.add_middleware(
 )
 
 
+# Le RAG (TP7) est facultatif : l'image Docker et la roue ne contiennent ni rag/ ni ChromaDB.
+try:
+    from api.rag_router import router as rag_router
+except ModuleNotFoundError as absent:  # pragma: no cover
+    logger.info("Routes /v1/rag désactivées : module %s absent", absent.name)
+else:
+    app.include_router(rag_router)
+
+
 def _classifier():
     clf = getattr(app.state, "classifier", None)
     if clf is None:

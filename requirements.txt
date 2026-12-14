@@ -14,5 +14,8 @@ dvc==3.67.*
 sqlalchemy==2.0.*       # MLflow 2.17 et sa base SQLite
 pyyaml==6.*
 sentence-transformers==3.2.*
+chromadb==0.6.*         # compatible avec pydantic 2.9 et MLflow 2.17
+onnxruntime==1.20.*      # tiré par ChromaDB ; la 1.32 plante sous Windows si scikit-learn est chargé avant
+posthog==3.*             # télémétrie de ChromaDB 0.6 : la version 8 affiche une erreur à chaque appel
 shap==0.46.*
 python-dotenv==1.0.*
