@@ -1,0 +1,7 @@
+# Dépendances de l'image Docker de l'API, et rien d'autre (mêmes versions que requirements.txt).
+# Ni torch, ni MLflow, ni DVC : ils servent à l'entraînement, pas à répondre à /predict.
+fastapi==0.115.*
+uvicorn[standard]==0.30.*
+pydantic==2.9.*
+scikit-learn==1.5.*
+joblib==1.4.*

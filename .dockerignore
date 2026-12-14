@@ -1,0 +1,35 @@
+# Contrôle de version et environnements locaux
+.git
+.github
+.dvc
+.venv
+venv
+.vscode
+# Caches et produits de construction Python
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.mypy_cache
+.ruff_cache
+.hypothesis
+.coverage
+build/
+dist/
+*.egg-info
+# Secrets et configuration locale
+.env
+# Le modèle est monté en volume, les données et les tests ne servent pas à l'exécution
+models/
+data/
+tests/
+# Suivi MLflow local
+mlflow.db
+mlruns/
+mlartifacts/
+# Documentation et fichiers de déploiement
+*.md
+docs/
+notebooks/
+etapes/
+docker-compose*.yml
+Dockerfile*
