@@ -1,0 +1,18 @@
+{"question": "Pourquoi l'API doit-elle écouter sur 0.0.0.0 dans le conteneur ?", "sources": ["TP6_docker_marche.md", "TP6_docker_enonce.md"], "mots_cles": ["conteneur", "127.0.0.1"], "hors_corpus": false}
+{"question": "À quoi sert le fichier .dockerignore ?", "sources": ["TP6_docker_marche.md", "TP6_docker_enonce.md"], "mots_cles": ["contexte"], "hors_corpus": false}
+{"question": "Quelle commande démarre MLflow avec Docker Compose ?", "sources": ["TP6_docker_marche.md"], "mots_cles": ["--profile tracking"], "hors_corpus": false}
+{"question": "Que fait l'option --wait de docker compose up ?", "sources": ["TP6_docker_marche.md"], "mots_cles": ["healthy"], "hors_corpus": false}
+{"question": "Comment lancer l'évaluation de la recherche seule au TP7 ?", "sources": ["TP7_aide_memoire.md"], "mots_cles": ["rag.eval", "--recherche"], "hors_corpus": false}
+{"question": "Quel modèle d'embedding utilise le TP7 ?", "sources": ["TP7_aide_memoire.md"], "mots_cles": ["granite"], "hors_corpus": false}
+{"question": "Que signifie llm_appele à false dans une réponse ?", "sources": ["TP7_aide_memoire.md"], "mots_cles": ["seuil"], "hors_corpus": false}
+{"question": "Combien d'avis contient le jeu de démonstration du TP2 ?", "sources": ["TP2_enonce.md"], "mots_cles": ["290"], "hors_corpus": false}
+{"question": "Quel F1 macro faut-il dépasser au TP2 ?", "sources": ["TP2_enonce.md"], "mots_cles": ["0,85"], "hors_corpus": false}
+{"question": "Quelle variable d'environnement indique où se trouve le modèle dans le paquet ?", "sources": ["TP6_packaging_enonce.md", "TP6_packaging_marche.md"], "mots_cles": ["SENTIMENT_MODELE"], "hors_corpus": false}
+{"question": "Que doit afficher la page Streamlit quand l'API s'abstient ?", "sources": ["TP5_streamlit_enonce.md", "TP3_enonce.md", "TP4_enonce.md"], "mots_cles": ["INDETERMINE"], "hors_corpus": false}
+{"question": "Combien de fiches de cadrage faut-il remplir au TP1 ?", "sources": ["TP1_enonce.md"], "mots_cles": ["trois"], "hors_corpus": false}
+{"question": "Quelle est la capitale de l'Australie ?", "sources": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Comment préparer un tajine au poulet ?", "sources": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Quel est le mot de passe du serveur de production ?", "sources": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Comment déployer l'application sur Kubernetes avec Helm ?", "sources": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Quelle est la date de l'examen final du module ?", "sources": [], "mots_cles": [], "hors_corpus": true}
+{"question": "Comment entraîner un réseau de neurones avec PyTorch sur plusieurs GPU ?", "sources": [], "mots_cles": [], "hors_corpus": true}
