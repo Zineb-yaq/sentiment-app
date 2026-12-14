@@ -1,0 +1,3 @@
+# Contexte de Dockerfile.autonome : le modèle, et rien d'autre.
+*
+!models/sentiment.joblib

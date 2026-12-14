@@ -1,0 +1,5 @@
+# Bonus TP6 : l'image de l'API avec son modèle, sans volume.
+# Le contexte est réglé par Dockerfile.autonome.dockerignore, qui remplace .dockerignore pour ce build.
+#   docker build -f Dockerfile.autonome -t sentiment-api:autonome .
+FROM sentiment-api:tp6
+COPY --chown=appuser:appuser models/sentiment.joblib /models/sentiment.joblib
